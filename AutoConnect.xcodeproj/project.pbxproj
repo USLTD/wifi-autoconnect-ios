@@ -1,0 +1,31 @@
+// !$*UTF8*$!
+{ archiveVersion = 1; classes = {}; objectVersion = 56; objects = {
+00000000000000000000000B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Core/PortalAdapter.swift"; sourceTree = "<group>";};
+00000000000000000000000C = {isa = PBXBuildFile; fileRef = 00000000000000000000000B;};
+00000000000000000000000D = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/WiFiMonitor.swift"; sourceTree = "<group>";};
+00000000000000000000000E = {isa = PBXBuildFile; fileRef = 00000000000000000000000D;};
+00000000000000000000000F = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/ConnectivityVerifier.swift"; sourceTree = "<group>";};
+000000000000000000000010 = {isa = PBXBuildFile; fileRef = 00000000000000000000000F;};
+000000000000000000000011 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/LogStore.swift"; sourceTree = "<group>";};
+000000000000000000000012 = {isa = PBXBuildFile; fileRef = 000000000000000000000011;};
+000000000000000000000013 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/PortalSession.swift"; sourceTree = "<group>";};
+000000000000000000000014 = {isa = PBXBuildFile; fileRef = 000000000000000000000013;};
+000000000000000000000015 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "App/AutoConnectApp.swift"; sourceTree = "<group>";};
+000000000000000000000016 = {isa = PBXBuildFile; fileRef = 000000000000000000000015;};
+000000000000000000000017 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "App/Info.plist"; sourceTree = "<group>";};
+000000000000000000000018 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "App/AutoConnect.entitlements"; sourceTree = "<group>";};
+000000000000000000000003 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AutoConnect.app; sourceTree = BUILT_PRODUCTS_DIR;};
+000000000000000000000002 = {isa = PBXGroup; children = (000000000000000000000003,); name = Products; sourceTree = "<group>";};
+000000000000000000000001 = {isa = PBXGroup; children = (00000000000000000000000B,00000000000000000000000D,00000000000000000000000F,000000000000000000000011,000000000000000000000013,000000000000000000000015,000000000000000000000017,000000000000000000000018,000000000000000000000002,); sourceTree = "<group>";};
+000000000000000000000006 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000000C,00000000000000000000000E,000000000000000000000010,000000000000000000000012,000000000000000000000014,000000000000000000000016,); runOnlyForDeploymentPostprocessing = 0;};
+000000000000000000000007 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+000000000000000000000008 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+000000000000000000000019 = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone";}; name = Debug;};
+00000000000000000000001A = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; SWIFT_OPTIMIZATION_LEVEL = "-O";}; name = Release;};
+000000000000000000000009 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000019,00000000000000000000001A,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+00000000000000000000001B = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; PRODUCT_BUNDLE_IDENTIFIER = ge.usltd.autoconnect.ios; PRODUCT_NAME = AutoConnect; INFOPLIST_FILE = App/Info.plist; GENERATE_INFOPLIST_FILE = NO; CODE_SIGN_ENTITLEMENTS = App/AutoConnect.entitlements; CODE_SIGN_STYLE = Automatic; MARKETING_VERSION = 0.1.1; CURRENT_PROJECT_VERSION = 2; TARGETED_DEVICE_FAMILY = "1,2"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";}; name = Debug;};
+00000000000000000000001C = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 16.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; PRODUCT_BUNDLE_IDENTIFIER = ge.usltd.autoconnect.ios; PRODUCT_NAME = AutoConnect; INFOPLIST_FILE = App/Info.plist; GENERATE_INFOPLIST_FILE = NO; CODE_SIGN_ENTITLEMENTS = App/AutoConnect.entitlements; CODE_SIGN_STYLE = Automatic; MARKETING_VERSION = 0.1.1; CURRENT_PROJECT_VERSION = 2; TARGETED_DEVICE_FAMILY = "1,2"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";}; name = Release;};
+00000000000000000000000A = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000001B,00000000000000000000001C,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+000000000000000000000004 = {isa = PBXNativeTarget; buildConfigurationList = 00000000000000000000000A; buildPhases = (000000000000000000000006,000000000000000000000007,000000000000000000000008,); buildRules = (); dependencies = (); name = AutoConnect; productName = AutoConnect; productReference = 000000000000000000000003; productType = "com.apple.product-type.application";};
+000000000000000000000005 = {isa = PBXProject; attributes = { LastUpgradeCheck = 1600; TargetAttributes = {000000000000000000000004 = { SystemCapabilities = { com.apple.AccessWiFiInformation = { enabled = 1; }; }; }; }; }; buildConfigurationList = 000000000000000000000009; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = 000000000000000000000001; productRefGroup = 000000000000000000000002; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000004,);};
+}; rootObject = 000000000000000000000005; }

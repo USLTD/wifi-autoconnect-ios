@@ -1,0 +1,15 @@
+name: iOS build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+      - run: xcodebuild -project AutoConnect.xcodeproj -scheme AutoConnect -configuration Debug -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AutoConnect-unsigned-app
+          path: build/Build/Products/Debug-iphoneos/AutoConnect.app
