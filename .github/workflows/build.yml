@@ -6,10 +6,16 @@ jobs:
   build:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: swift test
       - run: xcodebuild -project AutoConnect.xcodeproj -scheme AutoConnect -configuration Debug -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package unsigned IPA for local signing
+        run: |
+          mkdir -p dist/Payload
+          ditto build/Build/Products/Debug-iphoneos/AutoConnect.app dist/Payload/AutoConnect.app
+          (cd dist && zip -qr AutoConnect-unsigned.ipa Payload)
       - uses: actions/upload-artifact@v4
         with:
-          name: AutoConnect-unsigned-app
-          path: build/Build/Products/Debug-iphoneos/AutoConnect.app
+          name: AutoConnect-unsigned-ipa
+          path: dist/AutoConnect-unsigned.ipa
+          if-no-files-found: error
