@@ -108,7 +108,7 @@ final class AttachedBrowser: WKWebView {
         }
         guard let current, current.target, wifi.wifiPath else {
             if activeAttempt { cancel("Target Wi-Fi lost") }
-            state(current == nil ? "Wi-Fi identity unavailable" : current.target ? "Wi-Fi path unavailable" : "Waiting for target open Wi-Fi", "WAITING")
+            state(current == nil ? "Wi-Fi identity unavailable" : current?.target == true ? "Wi-Fi path unavailable" : "Waiting for target open Wi-Fi", "WAITING")
             return
         }
         guard automatic || manual else { state("Auto-connect disabled", "OFF"); return }
