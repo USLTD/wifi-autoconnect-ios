@@ -27,7 +27,9 @@ struct WiFiIdentity: Equatable {
         monitor.start(queue: DispatchQueue(label: "ge.usltd.autoconnect.wifi"))
     }
     func requestPermission() { location.requestWhenInUseAuthorization() }
-    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) { updatePermission() }
+    nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        Task { @MainActor [weak self] in self?.updatePermission() }
+    }
     private func updatePermission() {
         switch location.authorizationStatus {
         case .authorizedAlways, .authorizedWhenInUse: permission = location.accuracyAuthorization == .fullAccuracy ? "Precise" : "Approximate"
